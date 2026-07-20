@@ -5,7 +5,6 @@ import { CommonModule } from './common/common.module';
 import { AppConfigModule } from './config/app-config.module';
 import { AppCacheModule } from './cache/cache.module';
 import { DatabaseModule } from './database/database.module';
-import { NotesModule } from './notes/notes.module';
 import { QueueModule } from './queue/queue.module';
 import { RedisModule } from './redis/redis.module';
 
@@ -17,7 +16,6 @@ import { RedisModule } from './redis/redis.module';
     RedisModule,
     AppCacheModule,
     QueueModule,
-    NotesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
