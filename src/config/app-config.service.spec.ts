@@ -81,4 +81,54 @@ describe('AppConfigService', () => {
   it('returns an empty array when no API keys are configured', () => {
     expect(buildService({}).apiKeys).toEqual([]);
   });
+
+  it('builds the jwt config with defaults', () => {
+    expect(buildService({}).jwt).toEqual({
+      accessSecret: 'dev-access-secret-change-me',
+      refreshSecret: 'dev-refresh-secret-change-me',
+      accessTtl: 900,
+      refreshTtl: 604800,
+    });
+  });
+
+  it('coerces jwt ttls from strings', () => {
+    const service = buildService({
+      JWT_ACCESS_SECRET: 'a',
+      JWT_REFRESH_SECRET: 'r',
+      JWT_ACCESS_TTL: '600',
+      JWT_REFRESH_TTL: '86400',
+    });
+    expect(service.jwt).toEqual({
+      accessSecret: 'a',
+      refreshSecret: 'r',
+      accessTtl: 600,
+      refreshTtl: 86400,
+    });
+  });
+
+  it('builds the smtp config, leaving host undefined by default', () => {
+    expect(buildService({}).smtp).toEqual({
+      host: undefined,
+      port: 587,
+      user: undefined,
+      password: undefined,
+      from: 'no-reply@librarian.local',
+    });
+  });
+
+  it('exposes rental domain config with defaults', () => {
+    const service = buildService({});
+    expect(service.defaultMaxLoanDays).toBe(14);
+    expect(service.maxConcurrentRentals).toBe(5);
+    expect(service.appWebUrl).toBe('http://localhost:3001');
+  });
+
+  it('coerces rental domain config from strings', () => {
+    const service = buildService({
+      DEFAULT_MAX_LOAN_DAYS: '21',
+      MAX_CONCURRENT_RENTALS: '3',
+    });
+    expect(service.defaultMaxLoanDays).toBe(21);
+    expect(service.maxConcurrentRentals).toBe(3);
+  });
 });
